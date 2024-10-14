@@ -147,6 +147,6 @@ package object incremental {
    * }
    * }}}
    */
-  implicit def toStringInputHasher[Op] = OpInputHasher[Op](op => OpInputHash.hashString(op.toString))
+  implicit def toStringInputHasher[Op]: OpInputHasher[Op] = OpInputHasher[Op](op => OpInputHash.hashString(op.toString))
 
 }

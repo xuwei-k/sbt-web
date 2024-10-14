@@ -41,7 +41,7 @@ private[incremental] object OpCacheProtocol {
     bytes => Base64.getEncoder.encodeToString(bytes.arr),
     bytes => new Bytes(Base64.getDecoder.decode(bytes))
   )
-  implicit val opInputHashKeyFormat = JsonKeyFormat[OpInputHash](
+  implicit val opInputHashKeyFormat: JsonKeyFormat[OpInputHash] = JsonKeyFormat[OpInputHash](
     hash => Base64.getEncoder.encodeToString(hash.bytes.arr),
     hashBytes => OpInputHash(Bytes(Base64.getDecoder.decode(hashBytes)))
   )
